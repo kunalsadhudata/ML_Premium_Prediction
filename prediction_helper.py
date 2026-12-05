@@ -3,11 +3,12 @@ import joblib
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+ARTIFACTS_DIR = BASE_DIR / "artifacts"
 
-model_young = joblib.load(BASE_DIR / "artifacts/model_young.joblib")
-model_rest = joblib.load(BASE_DIR / "artifacts/model_rest.joblib")
-scaler_young = joblib.load(BASE_DIR / "artifacts/scaler_young.joblib")
-scaler_rest = joblib.load(BASE_DIR / "artifacts/scaler_rest.joblib")
+model_young = joblib.load(ARTIFACTS_DIR / "model_young.joblib")
+model_rest = joblib.load(ARTIFACTS_DIR / "model_rest.joblib")
+scaler_young = joblib.load(ARTIFACTS_DIR / "scaler_young.joblib")
+scaler_rest = joblib.load(ARTIFACTS_DIR / "scaler_rest.joblib")
 
 def calculate_normalized_risk(medical_history):
     risk_scores = {
