@@ -26,3 +26,6 @@ Thumbs.db
 
 # Local datasets
 *.xlsx
+# Local training notebooks and backup
+*.ipynb
+main_original.py

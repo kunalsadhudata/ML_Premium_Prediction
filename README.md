@@ -1,5 +1,5 @@
 
-# Health Insurance Premium Prediction
+# PremiumPulse | Health Insurance Premium Prediction
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Regression-orange)
@@ -44,7 +44,7 @@ This project explores how machine learning can:
 
 ## Application Preview
 
-![Health Insurance Premium Predictor](screenshots/app_prediction.png)
+![PremiumPulse Application Preview](screenshots/app_prediction.png)
 
 The application automatically selects the appropriate trained model based on the customer's age and generates an estimated annual premium.
 
@@ -134,7 +134,13 @@ The tuned XGBoost model achieved a recorded best cross-validation R² of 0.9971.
 
 ## Application Features
 
-- Interactive customer input form.
+- Professional insurance-inspired UI with custom styling.
+- Three organized input sections: Personal, Financial & Insurance, and Health & Lifestyle.
+- Responsive desktop and mobile layout.
+- Interactive customer input form with contextual tooltips.
+- Annual premium and monthly equivalent display.
+- Dynamic customer segment and model information.
+- Calculate Premium and Reset Form actions.
 - Twelve configurable customer attributes.
 - Automated feature preprocessing.
 - Medical risk-score calculation.
@@ -213,6 +219,17 @@ Both age-based prediction paths were successfully tested locally.
 | Age 22 | Linear Regression | 4,000 | Passed |
 | Age 35 | XGBoost | 7,621 | Passed |
 
+### Additional UI and Boundary Validation
+
+| Test case | Result | Status |
+|---|---|---|
+| Age 18 | Linear Regression - 4,004 | Passed |
+| Age 25 | Linear Regression - 3,997 | Passed |
+| Age 26 | XGBoost - 7,621 | Passed |
+| Maximum numerical inputs | XGBoost - 10,611 | Passed |
+| Reset Form | Inputs and prediction cleared | Passed |
+| Mobile viewport | Responsive stacked layout | Visual check passed |
+
 These tests verify application functionality rather than predictive accuracy.
 
 ## Limitations
@@ -222,11 +239,14 @@ These tests verify application functionality rather than predictive accuracy.
 - Genetic risk handling for older customers requires additional consistency checks.
 - Independent model retraining and external validation have not been completed.
 - Model fairness across demographic groups has not been independently assessed.
+- Switching models at age 25 may introduce discontinuities in predicted premiums.
+- Predictions at extreme input values require additional validation.
+- The displayed INR currency assumes the training target is denominated in Indian rupees; this remains unverified.
 - Predictions are educational estimates, not official insurance quotations.
 
 ## Future Improvements
 
-- Professional UI/UX redesign.
+- Improve prediction continuity across age-based model boundaries.
 - Improved input validation and error handling.
 - Automated prediction tests.
 - Leakage-safe preprocessing pipelines.
